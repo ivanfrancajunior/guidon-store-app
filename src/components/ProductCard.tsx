@@ -23,8 +23,8 @@ export default function ProductCard({ product }: ProductCardProps) {
 
   return (
     <a
-      href={`/produto/${product.sku}`}
-      className={`flex items-center gap-4 p-3 rounded-lg bg-card border border-border hover:border-primary/50 transition-colors block ${
+      href={`/produto/${product.id}`}
+      className={`flex items-center gap-4 p-3 rounded-lg bg-card border border-border hover:border-primary/50 transition-colors ${
         isOutOfStock ? 'opacity-50 grayscale' : ''
       }`}
     >
@@ -32,7 +32,7 @@ export default function ProductCard({ product }: ProductCardProps) {
         src={product.image}
         alt={product.name}
         loading="lazy"
-        className="w-20 h-20 md:w-24 md:h-24 rounded-md object-cover flex-shrink-0 bg-white"
+        className="w-20 h-20 md:w-24 md:h-24 rounded-md object-cover shrink-0 bg-white"
       />
 
       <div className="min-w-0 flex-1 space-y-0.5">
@@ -48,7 +48,7 @@ export default function ProductCard({ product }: ProductCardProps) {
           </span>
           <button
             onClick={handleCopySku}
-            className="text-muted-foreground hover:text-primary transition-colors flex-shrink-0 cursor-pointer"
+            className="text-muted-foreground hover:text-primary transition-colors shrink-0 cursor-pointer"
             aria-label="Copiar SKU"
             title="Copiar SKU"
           >

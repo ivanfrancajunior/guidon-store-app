@@ -1,21 +1,13 @@
 ---
-// src/pages/produto/[sku].astro
+// src/pages/produto/[id].astro
 import Layout from "../../layouts/Layout.astro";
 import Header from "../../components/Header.astro";
 import { products } from "../../data/products";
 
-// Esta função diz ao Astro quais páginas ele deve pré-renderizar
+// Agora usamos o ID (ex: PROD-1) como base para gerar as páginas!
 export function getStaticPaths() {
-  // 1. Filtramos para garantir que só vamos tentar criar páginas
-  // para produtos que realmente tenham um SKU cadastrado.
-  const produtosValidos = products.filter(
-    (product) => product.sku !== null && product.sku !== undefined,
-  );
-
-  return produtosValidos.map((product) => ({
-    // 2. Usamos o String() por precaução, para garantir que o Astro
-    // receba exatamente o tipo texto que ele exige.
-    params: { sku: String(product.sku) },
+  return products.map((product) => ({
+    params: { id: String(product.id) },
     props: { product },
   }));
 }
@@ -52,6 +44,7 @@ const isOutOfStock = product.quantity < 1;
           <h1 class='text-2xl font-bold text-card-foreground'>
             {product.name}
           </h1>
+          <!-- Aqui continuamos exibindo o SKU visualmente para o cliente -->
           <p class='text-sm text-muted-foreground mt-1'>SKU: {product.sku}</p>
         </div>
 
@@ -70,15 +63,15 @@ const isOutOfStock = product.quantity < 1;
         <div class='grid grid-cols-2 gap-4 border-y border-border py-4'>
           <div>
             <p class='text-xs text-muted-foreground'>Marca</p>
-            <p class='font-semibold text-card-foreground'>{product.brand}</p>
+            <p class='font-semibold text-card-foreground'>{product.brand || "-"}</p>
           </div>
           <div>
             <p class='text-xs text-muted-foreground'>Aro</p>
-            <p class='font-semibold text-card-foreground'>{product.aro}</p>
+            <p class='font-semibold text-card-foreground'>{product.aro || "-"}</p>
           </div>
           <div>
             <p class='text-xs text-muted-foreground'>Furação</p>
-            <p class='font-semibold text-card-foreground'>{product.furacao}</p>
+            <p class='font-semibold text-card-foreground'>{product.furacao || "-"}</p>
           </div>
         </div>
 
@@ -86,6 +79,7 @@ const isOutOfStock = product.quantity < 1;
         <div class="space-y-2 w-full min-w-0">
           <h3 class="text-sm font-bold text-card-foreground">Descrição Complementar</h3>
           <div class="p-4 rounded-lg bg-background border border-border">
+            <!-- Classe break-words corrigida aqui! -->
             <p class="text-sm text-muted-foreground whitespace-pre-line leading-relaxed wrap-break-word overflow-hidden">
               {product.descComplementar || "Nenhuma descrição adicional informada."}
             </p>
