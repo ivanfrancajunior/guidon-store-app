@@ -1,23 +1,21 @@
-<!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
-</html>
+---
+import "../styles/global.css";
+---
 
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>
+<!doctype html>
+<html lang='pt-BR' class='dark'>
+  <head>
+    <meta charset='UTF-8' />
+    <meta name='viewport' content='width=device-width' />
+    <link rel="icon" type="image/jpeg" href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQuuz1zvrWoBhwNtlpmvr1QsuX6qGIxbZ4z6w&s" />
+    <!-- Importando a fonte Inter -->
+    <link
+      href='https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap'
+      rel='stylesheet'
+    />
+    <title>Guidon — Consulta de Estoque</title>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
